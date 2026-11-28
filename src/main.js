@@ -76,3 +76,26 @@ console.log(products);
 //     tags: ['gaming', 'popular']
 //   }
 // ]
+
+//Етап 3 — Пошук товару
+
+function findProduct(products, productName) {
+  const productNameToLowerCase = productName.toLowerCase();
+  for (const product of products) {
+    if (product.name.toLowerCase() === productNameToLowerCase) {
+      return product;
+    }
+  }
+  return null;
+}
+
+console.log(findProduct(products, 'НАВУШНИКИ'));
+// {
+//   name: 'Навушники',
+//   price: 2500,
+//   quantity: 8,
+//   available: true,
+//   tags: ['audio', 'wireless', 'popular']
+// }
+
+console.log(findProduct(products, 'Клавіатура')); // null
