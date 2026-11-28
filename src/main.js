@@ -30,7 +30,7 @@ function createProduct(name, price, quantity, tagsString) {
   };
 }
 
-console.log(createProduct('Навушники', 2500, 8, 'audio,wireless'));
+// console.log(createProduct('Навушники', 2500, 8, 'audio,wireless'));
 // {
 //   name: 'Навушники',
 //   price: 2500,
@@ -89,7 +89,7 @@ function findProduct(products, productName) {
   return null;
 }
 
-console.log(findProduct(products, 'НАВУШНИКИ'));
+// console.log(findProduct(products, 'НАВУШНИКИ'));
 // {
 //   name: 'Навушники',
 //   price: 2500,
@@ -98,4 +98,73 @@ console.log(findProduct(products, 'НАВУШНИКИ'));
 //   tags: ['audio', 'wireless', 'popular']
 // }
 
-console.log(findProduct(products, 'Клавіатура')); // null
+// console.log(findProduct(products, 'Клавіатура')); // null
+
+//Етап 4 — Позиція замовлення
+
+function createOrderItem(products, productName, orderedQuantity) {
+  const foundProduct = findProduct(products, productName);
+  if (!foundProduct) {
+    return null;
+  }
+
+  if (orderedQuantity <= 0 || orderedQuantity > foundProduct.quantity) {
+    return null;
+  }
+
+  foundProduct.quantity -= orderedQuantity;
+
+  if (foundProduct.quantity <= 0) {
+    foundProduct.available = false;
+  }
+
+  const total = foundProduct.price * orderedQuantity;
+
+  return {
+    name: foundProduct.name,
+    price: foundProduct.price,
+    quantity: orderedQuantity,
+    total,
+  };
+}
+
+console.log(createOrderItem(products, 'Навушники', 2));
+// {
+//   name: 'Навушники',
+//   price: 2500,
+//   quantity: 2,
+//   total: 5000
+// }
+
+console.log(products);
+// [
+//   ...
+//   {
+//     name: 'Навушники',
+//     price: 2500,
+//     quantity: 6,
+//     available: true,
+//     tags: ['audio', 'wireless', 'popular']
+//   },
+//   ...
+// ]
+
+console.log(createOrderItem(products, 'Миша', 3));
+// {
+//   name: 'Миша',
+//   price: 1200,
+//   quantity: 3,
+//   total: 3600
+// }
+
+console.log(products);
+// [
+//   ...
+//   {
+//     name: 'Миша',
+//     price: 1200,
+//     quantity: 0,
+//     available: false,
+//     tags: ['gaming', 'popular']
+//   }
+// ]
